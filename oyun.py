@@ -57,7 +57,7 @@ def is_solved(path, level):
     return path[-1] == numbers[-1]
 
 
-# TESTLER
+# Tests
 
 first = levels[0]
 
@@ -76,7 +76,7 @@ assert not is_solved(answer[:-1], first)
 assert not is_solved(answer[::-1], first)
 
 
-# OYUN EKRANI
+# Game Screen
 
 pg.init()
 
@@ -129,7 +129,7 @@ while running:
 
     done = is_solved(path, level)
 
-    title = "Solved!" if done else f"ROTA   {index+1}/10     R: Yeniden"
+    title = "Solved!" if done else f"ROTA   {index+1}/10     R: restart"
 
     screen.blit(font.render(title, True, "white"), (20, 19))
 
