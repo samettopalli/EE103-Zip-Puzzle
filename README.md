@@ -1,35 +1,24 @@
 # ROTA - Zip Puzzle Game
 
-## EE103 - Introduction to Programming
-### Izmir Institute of Technology
-### Department of Electrical and Electronics Engineering
+EE103 - Introduction to Programming
 
-## About the Project
+Izmir Institute of Technology
+Electrical and Electronics Engineering
 
-ROTA is a number puzzle game developed using Python and Pygame
-as a bonus project for the EE103 course.
+## About
 
-The main goal of the game is to connect numbered cells in the
-correct order while visiting every cell exactly once.
+ROTA is a number puzzle game developed with Python and Pygame
+for my EE103 bonus project.
 
-## Features
+The goal is to connect all numbered cells in ascending order
+while visiting every cell exactly once.
 
-- 10 different levels with increasing difficulty
-- Grid sizes ranging from 3x3 to 8x8
-- Mouse clicking and dragging support
-- Undo functionality
-- Restart functionality
-- Automatic level progression
-- Puzzle solution validation
-
-## Requirements
-
-- Python 3
-- Pygame Community Edition (pygame-ce)
+The game has 10 levels, starting with a 3x3 grid and ending
+with an 8x8 grid.
 
 ## Installation
 
-Install the required library using the following command:
+Python 3 and Pygame Community Edition are required.
 
 ```bash
 python -m pip install pygame-ce
@@ -37,84 +26,105 @@ python -m pip install pygame-ce
 
 ## How to Run
 
-Download the repository and open a terminal in the project folder.
-
-Run the following command:
+Open a terminal in the project folder and run:
 
 ```bash
 python oyun.py
 ```
 
-## How to Play
+## Game Rules
 
-1. Start from the cell containing number 1.
-2. Move horizontally or vertically.
-3. Visit the numbered cells in ascending order.
-4. Visit every cell exactly once.
-5. Finish at the highest numbered cell.
-
-When the puzzle is completed, the game displays "Solved!"
-and automatically moves to the next level.
+- Start from number 1.
+- Move horizontally or vertically.
+- Follow the numbers in ascending order.
+- Visit every cell exactly once.
+- Finish at the highest number.
 
 ## Controls
 
 | Control | Action |
 |---------|--------|
-| Left Mouse Button | Select a cell |
+| Left Click | Select a cell |
 | Mouse Drag | Extend the path |
-| Move to Previous Cell | Undo the last move |
-| R Key | Restart the current level |
+| Previous Cell | Undo the last move |
+| R | Restart the level |
+| C | Toggle continuity check |
+
+## Additional Features
+
+### Continuity Check
+
+This feature is inspired by electrical continuity testing.
+
+When the player presses C, the game checks whether the
+remaining empty cells are connected to the final numbered cell.
+
+Disconnected cells are highlighted in pink.
+
+This helps the player notice mistakes without showing
+the complete solution.
+
+### Custom Level Design
+
+I designed the path for the second level by starting
+from the center and moving around the outer cells.
+
+My route was:
+
+5 - 2 - 3 - 6 - 9 - 8 - 7 - 4 - 1
+
+The choose_pins function selects three positions from
+this route to create the numbered clues.
+
+### Other Features
+
+- Level progress bar
+- Visited cell counter
+- Highlighted next number
+- Automatic level progression
 
 ## Game Logic
 
-The game includes three main logic functions that are
-independent of Pygame.
+The main logic functions are independent of Pygame.
 
-### is_adjacent(a, b)
-
-Checks whether two cells are horizontally or vertically adjacent.
-
-### can_move(path, cell, level)
-
-Checks whether the player can legally extend the current path
-to a selected cell.
-
-### is_solved(path, level)
-
-Checks whether the puzzle has been completed according to
-all game rules.
+- is_adjacent() checks whether two cells are neighbours.
+- can_move() checks whether a move is valid.
+- is_solved() checks whether the puzzle is completed correctly.
+- cut_off_cells() detects disconnected cells.
 
 ## Testing
 
-Each of the three main logic functions is tested using
-three assert statements, resulting in nine tests in total.
+The program includes 15 assert statements to test
+the game logic.
 
-These tests run automatically before the game starts.
+The tests run automatically before the game starts.
 
 ## AI Usage
 
-OpenAI ChatGPT was used to generate the initial game code,
-implement game logic, create test cases and troubleshoot
-installation errors.
+I used OpenAI ChatGPT (Codex) to help develop the game,
+implement the game logic, create tests, add the continuity
+check and solve installation problems.
+
+I also designed a custom route for the second level.
 
 ### Example Prompts
 
-The following examples summarize the requests made during
-development, translated into English.
+The following are English summaries of my original
+requests in Turkish.
 
-1. How can I complete the attached Zip puzzle game assignment
-   using Python and Pygame?
+1. How can I create a Zip puzzle game using Python and Pygame
+   according to my assignment requirements?
 
-2. How can I download and run the project on my Windows computer
-   using Visual Studio Code?
+2. How can I fix the Pygame installation error on Windows
+   using Anaconda?
 
-3. How can I fix the Pygame installation error in my Anaconda
-   Python environment?
+3. How can I make my project more original and contribute
+   to the game design myself?
 
 ## Author
 
 Samet Topallı
 
-Electrical and Electronics Engineering
-
 Izmir Institute of Technology
+
+Electrical and Electronics Engineering
